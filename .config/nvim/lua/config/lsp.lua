@@ -123,7 +123,7 @@ vim.lsp.config("*", {
 -- ============================================================================
 
 vim.lsp.config("clangd", {
-    cmd          = { bin("clangd"), "--compile-commands-dir=build" },
+    cmd          = { bin("clangd") },
     filetypes    = { "c", "cpp", "objc", "objcpp" },
     root_markers = { "compile_commands.json", "CMakeLists.txt", ".git" },
 })
