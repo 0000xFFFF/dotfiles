@@ -265,6 +265,11 @@ return {
     },
 
     {
+        "mfussenegger/nvim-jdtls",
+        ft = "java",
+    },
+
+    {
         "NvChad/nvim-colorizer.lua",
         event = "BufReadPre",
         opts = {
