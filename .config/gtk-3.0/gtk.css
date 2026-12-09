@@ -1,0 +1,8 @@
+@import 'colors.css';
+
+/* Darken the line-number gutter in Mousepad */
+textview.view border.left,
+textview.view gutter {
+  background-color: #242424;
+  color: #888888;
+}
