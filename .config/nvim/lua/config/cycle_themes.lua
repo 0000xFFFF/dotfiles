@@ -1,17 +1,3 @@
-function ColorMyPencils(color)
-    color = color or "molokayo"
-
-    local ok, err = pcall(vim.cmd.colorscheme, color)
-
-    if not ok then
-        vim.notify("Colorscheme failed: " .. color, vim.log.levels.WARN)
-        return
-    end
-
-    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-end
-
 local colors = vim.fn.getcompletion("", "color")
 
 function NextColors()
