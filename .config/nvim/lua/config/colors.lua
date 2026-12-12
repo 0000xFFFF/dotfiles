@@ -1,6 +1,5 @@
 function ColorMyPencils(color)
 	-- color = color or "molokayo"
-	color = color or "gruvbox"
 	-- color = color or "onehalfdark"
 
     local ok, err = pcall(vim.cmd.colorscheme, color)
@@ -14,15 +13,10 @@ function ColorMyPencils(color)
         return
     end
 
-    -- Make all backgrounds transparent
-    for _, group in ipairs(vim.fn.getcompletion("@", "highlight")) do
-        local hl = vim.api.nvim_get_hl(0, { name = group })
-
-        if hl.bg then
-            hl.bg = "NONE"
-            vim.api.nvim_set_hl(0, group, hl)
-        end
-    end
+    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+    vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
+    vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
 
     vim.api.nvim_echo({
         { " Colorscheme: ", "Comment" },
@@ -30,4 +24,6 @@ function ColorMyPencils(color)
     }, false, {})
 end
 
+
 ColorMyPencils()
+
