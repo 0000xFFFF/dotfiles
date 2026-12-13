@@ -1,6 +1,7 @@
-function ColorMyPencils(color)
-	-- color = color or "molokayo"
-	-- color = color or "onehalfdark"
+function ColorMyPencils(color, echo)
+    color = color or "gruvbox"
+    --color = color or "happy_hacking"
+    --color = color or "onehalfdark"
 
     local ok, err = pcall(vim.cmd.colorscheme, color)
 
@@ -18,12 +19,13 @@ function ColorMyPencils(color)
     vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
     vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
 
-    vim.api.nvim_echo({
-        { " Colorscheme: ", "Comment" },
-        { color, "ModeMsg" },
-    }, false, {})
+    if echo then
+        vim.api.nvim_echo({
+            { " Colorscheme: ", "Comment" },
+            { color, "ModeMsg" },
+        }, false, {})
+    end
 end
-
 
 ColorMyPencils()
 
