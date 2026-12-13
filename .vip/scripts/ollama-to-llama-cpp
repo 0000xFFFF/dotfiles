@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+
+import curses
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+OLLAMA_ROOT = Path("/var/lib/ollama")
+LLAMA_CLI = shutil.which("llama-cli") or "/usr/bin/llama-cli"
+
+def find_models():
+    models = []
+
+    manifest_roots = [
+        OLLAMA_ROOT / "models/manifests",
+        OLLAMA_ROOT / "manifests",
+    ]
+
+    blob_roots = [
+        OLLAMA_ROOT / "models/blobs",
+        OLLAMA_ROOT / "blobs",
+    ]
+
+    for manifest_root in manifest_roots:
+        if not manifest_root.exists():
+            continue
+
+        for manifest in manifest_root.rglob("*"):
+            if not manifest.is_file():
+                continue
+
+            try:
+                data = json.loads(manifest.read_text())
+            except (OSError, json.JSONDecodeError):
+                continue
+
+            layers = data.get("layers", [])
+
+            for layer in layers:
+                if layer.get("mediaType") != "application/vnd.ollama.image.model":
+                    continue
+
+                digest = layer.get("digest", "").replace(":", "-")
+
+                for blob_root in blob_roots:
+                    blob = blob_root / digest
+
+                    if not blob.is_file():
+                        continue
+
+                    try:
+                        with blob.open("rb") as f:
+                            if f.read(4) != b"GGUF":
+                                continue
+                    except OSError:
+                        continue
+
+                    relative = manifest.relative_to(manifest_root)
+                    parts = relative.parts
+
+                    # Registry / namespace / model / tag
+                    if len(parts) >= 4:
+                        name = "/".join(parts[2:-1])
+                        tag = parts[-1]
+                    else:
+                        name = "/".join(parts[:-1])
+                        tag = parts[-1]
+
+                    models.append({
+                        "name": f"{name}:{tag}",
+                        "path": blob,
+                        "size": blob.stat().st_size,
+                    })
+
+                    break
+
+    # Remove duplicates and sort
+    unique = {}
+    for model in models:
+        unique[str(model["path"])] = model
+
+    return sorted(unique.values(), key=lambda m: m["name"].lower())
+
+
+def format_size(size):
+    for unit in ["B", "KB", "MB", "GB", "TB"]:
+        if size < 1024:
+            return f"{size:.1f} {unit}"
+        size /= 1024
+    return f"{size:.1f} PB"
+
+
+def menu(stdscr, models):
+    curses.curs_set(0)
+    curses.start_color()
+    curses.use_default_colors()
+
+    curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_CYAN)
+    curses.init_pair(2, curses.COLOR_CYAN, -1)
+    curses.init_pair(3, curses.COLOR_GREEN, -1)
+
+    selected = 0
+    offset = 0
+
+    while True:
+        stdscr.erase()
+        height, width = stdscr.getmaxyx()
+
+        stdscr.addstr(
+            0, 2,
+            " Ollama models - llama.cpp launcher ",
+            curses.color_pair(2) | curses.A_BOLD
+        )
+
+        stdscr.addstr(
+            1, 2,
+            f" {len(models)} GGUF models found | ↑↓ Navigate | Enter Launch | q Quit",
+            curses.A_DIM
+        )
+
+        visible = max(1, height - 5)
+
+        if selected < offset:
+            offset = selected
+        elif selected >= offset + visible:
+            offset = selected - visible + 1
+
+        for i in range(offset, min(offset + visible, len(models))):
+            model = models[i]
+            y = i - offset + 3
+
+            name = model["name"]
+            size = format_size(model["size"])
+
+            line = f" {name:<45} {size:>10} "
+
+            if i == selected:
+                stdscr.addnstr(
+                    y, 1, line, width - 2,
+                    curses.color_pair(1) | curses.A_BOLD
+                )
+            else:
+                stdscr.addnstr(y, 1, line, width - 2)
+
+        if models:
+            stdscr.addstr(
+                height - 1, 2,
+                f" Selected: {models[selected]['name']}",
+                curses.color_pair(3)
+            )
+        else:
+            stdscr.addstr(4, 2, "No compatible GGUF models found.")
+
+        stdscr.refresh()
+
+        key = stdscr.getch()
+
+        if key in (ord("q"), 27):
+            return None
+
+        elif key in (curses.KEY_UP, ord("k")):
+            selected = (selected - 1) % len(models) if models else 0
+
+        elif key in (curses.KEY_DOWN, ord("j")):
+            selected = (selected + 1) % len(models) if models else 0
+
+        elif key in (curses.KEY_ENTER, 10, 13):
+            if models:
+                return models[selected]
+
+
+def main():
+    if not os.path.isfile(LLAMA_CLI):
+        print(f"llama-cli not found: {LLAMA_CLI}")
+        sys.exit(1)
+
+    models = find_models()
+
+    if not models:
+        print("No GGUF models found in Ollama storage.")
+        sys.exit(1)
+
+    selected = curses.wrapper(menu, models)
+
+    if selected is None:
+        return
+
+    print(f"\nLaunching: {selected['name']}")
+    print(f"Model: {selected['path']}\n")
+
+    os.execvp(LLAMA_CLI, [
+        LLAMA_CLI,
+        "-m", str(selected["path"]),
+    ])
+
+
+if __name__ == "__main__":
+    main()
+
