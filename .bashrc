@@ -167,6 +167,11 @@ alias \
         xrdbu="xrdb ~/.Xresources" \
         tmuxu="tmux source ~/.config/tmux/tmux.conf" \
 
+# build
+alias \
+        cb="cargo build --timings" \
+        cbr="cb --release"
+
 # web
 alias \
         wtr="curl wttr.in" \
