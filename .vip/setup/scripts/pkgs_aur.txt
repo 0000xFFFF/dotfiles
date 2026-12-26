@@ -12,6 +12,10 @@ decklink-sdk
 dex2jar-git
 docker-desktop
 electron32
+freesmlauncher
+frida
+frida-debug
+frida-tools
 gqrx-debug
 gtk-chtheme
 heroic-games-launcher-bin
@@ -27,6 +31,7 @@ lib32-glm
 lib32-openal
 lib32-vulkan-amdgpu-pro
 libmongocrypt
+libredwg
 librewolf-bin
 moc-pulse
 mongodb-bin
@@ -37,7 +42,7 @@ mongosh-bin
 mosint
 mosint-debug
 netdiscover
-nomacs-git
+nomacs
 notepadqq
 opencl-amd-debug
 oracle-datamodeler
@@ -45,6 +50,7 @@ oracle-sqldeveloper
 oracle-xe-11g
 playit-bin
 postman-bin
+python-frida
 python-getkey
 python-nmap
 qdirstat
@@ -61,6 +67,7 @@ rx_tools
 teams-debug
 ttf-charis-sil
 ttf-hanazono
+vineflower
 visual-studio-code-bin
 vulkan-amdgpu-pro
 wacomtablet

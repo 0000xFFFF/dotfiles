@@ -24,6 +24,7 @@ bazel
 bear
 beep
 bemenu
+bind
 binwalk
 bluedevil
 bluez-tools
@@ -34,6 +35,7 @@ breeze-plymouth
 brightnessctl
 btop
 cabextract
+cage
 chafa
 chromium
 clamav
@@ -67,6 +69,7 @@ dysk
 easyeffects
 efibootmgr
 elinks
+emscripten
 ex-vi-compat
 exfatprogs
 extra-cmake-modules
@@ -91,6 +94,7 @@ geeqie
 ghidra
 gimp
 git
+git-delta
 glances
 glew
 glfw
@@ -105,6 +109,7 @@ gpsbabel
 grub
 gst-plugins-bad
 gthumb
+gucharmap
 gummi
 gvfs-mtp
 gvfs-smb
@@ -126,16 +131,18 @@ inotify-tools
 intellij-idea-oss
 isoimagewriter
 jadx
+jdk-openjdk
 jdk17-openjdk
 jdk25-openjdk
 jedi-language-server
 john
 jq
-jre-openjdk
 jre8-openjdk
 jupyter-notebook
+jxrlib
 kactivitymanagerd
 kafka
+kbibtex
 kde-cli-tools
 kde-gtk-config
 kdecoration
@@ -187,6 +194,7 @@ linux
 linux-firmware
 linux-headers
 lldb
+llmfit
 llvm
 lsof
 lsp-plugins
@@ -221,6 +229,7 @@ neovim-lspconfig
 network-manager-applet
 networkmanager
 nginx
+nload
 nmap
 nmon
 nnn
@@ -239,6 +248,7 @@ ollama
 ollama-rocm
 opencl-clhpp
 opencl-mesa
+opencode
 opencv-samples
 opendesktop-fonts
 openmpi-docs
@@ -342,17 +352,22 @@ python-tqdm
 python-virtualenv
 qbittorrent
 qemu-full
+qgis
 qqc2-breeze-style
 qt6-connectivity
 qt6ct
+r
 rabbitmq
 radare2
 radeontop
+radicle
 ranger
 recode
 redshift
 reflector
+repgrep
 retext
+rkward
 rocm-opencl-runtime
 rocm-opencl-sdk
 rocm-smi-lib
@@ -360,7 +375,8 @@ routersploit
 rpi-imager
 rpm-tools
 rtl-sdr
-rust
+rustnet
+rustup
 rxvt-unicode
 s-tui
 scapy
@@ -379,10 +395,12 @@ steam
 strace
 sudo
 superfile
+swig
 sxiv
 sysstat
 system-config-printer
 systemsettings
+tailscale
 termshark
 testdisk
 texlive-bibtexextra
@@ -598,6 +616,7 @@ wine
 wine-gecko
 wine-mono
 wireshark-qt
+wlr-randr
 xclip
 xdg-desktop-portal-kde
 xf86-video-amdgpu
