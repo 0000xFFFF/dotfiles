@@ -1,28 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
+  "model": "strata/qwen36-ud-q4_k_xl",
+  "providers": {
     "strata": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Strata",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "http://127.0.0.1:47831/v1",
         "apiKey": "strata"
       },
-      "models": {
-        "qwen36-ud-q4_k_xl": {
-          "name": "Qwen3.6-35B-A3B UD-Q4_K_XL",
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          },
-          "modalities": {
-            "input": ["text"],
-            "output": ["text"]
-          }
-        }
+      "discovery": {
+        "format": "openai"
       }
     }
-  },
-  "model": "strata/qwen36-ud-q4_k_xl"
+  }
 }
 
