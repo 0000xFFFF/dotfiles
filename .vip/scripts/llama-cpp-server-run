@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+exec llama-server \
+  --models-dir "$HOME/.vip/llm_models" \
+  --host 127.0.0.1 \
+  --port 8080 \
+  -ngl 99 \
+  --n-cpu-moe 16 \
+  -c 65536 \
+  -np 1 \
+  -fa on \
+  -ctk q8_0 \
+  -ctv q8_0 \
+  --log-colors on

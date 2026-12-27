@@ -1,0 +1,32 @@
+// ~/.vip/mytools/dotfiles/.config/opencode/opencode.jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llamacpp/qwen4-35b-iq2",
+  "providers": {
+    "llamacpp": {
+      "name": "llama.cpp (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "models": {
+        "qwen4-35b-iq2": {
+          "modelID": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS-00001-of-00002",
+          "name": "Qwen4 35B-A3B (IQ2_XXS)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen4-35b-iq3": {
+          "modelID": "Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00001-of-00002",
+          "name": "Qwen4 35B-A3B (IQ3_S)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}
