@@ -17,7 +17,7 @@
       "name": "llama.cpp",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1"
+        "baseURL": "http://127.0.0.1:9931/v1"
       },
       "discovery": {
         "format": "openai"
