@@ -12,7 +12,16 @@
       "discovery": {
         "format": "openai"
       }
+    },
+    "llama.cpp": {
+      "name": "llama.cpp",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "discovery": {
+        "format": "openai"
+      }
     }
   }
 }
-
